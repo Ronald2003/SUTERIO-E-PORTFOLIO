@@ -224,12 +224,20 @@ export const activities = [
     date: '',
     description: 'Answering questions about the lessons discussed, sharing ideas, and expressing personal understanding through classroom recitation. This helps strengthen my knowledge, improve my confidence, and develop my ability to communicate clearly.',
     reflection: '',
-    mediaLabel: '3 Photos',
+    mediaLabel: '3 Photos · 1 Link',
     photo: './assets/activities/activity-12/week-talk-1.jpg',
     media: [
       { type: 'image', src: './assets/activities/activity-12/week-talk-1.jpg', label: 'Week Talk — Photo 1' },
       { type: 'image', src: './assets/activities/activity-12/week-talk-2.jpg', label: 'Week Talk — Photo 2' },
       { type: 'image', src: './assets/activities/activity-12/week-talk-3.jpg', label: 'Week Talk — Photo 3' },
+      {
+        type: 'link',
+        src: 'https://drive.google.com/file/d/1zyVx-6XiJ7f8cETO17vHSnq6r0VgW2Ox/view',
+        tag: 'Google Drive',
+        label: 'Week Talk — Attached File',
+        meta: 'drive.google.com/file/d/1zyVx-6XiJ7f8cETO17vHSnq6r0VgW2Ox/view',
+        buttonLabel: 'Open in Google Drive',
+      },
     ],
   },
 ];

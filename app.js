@@ -356,11 +356,11 @@ function renderActivityMedia(entry) {
 
   links.forEach(item => {
     parts.push(`<div class="media-card app-link-card">
-      <span class="media-type-tag">Live Web App</span>
+      <span class="media-type-tag">${escapeHtml(item.tag || 'Live Web App')}</span>
       <h3>${escapeHtml(item.label)}</h3>
       <p class="app-url">${escapeHtml(item.meta || item.src)}</p>
       <div class="media-actions">
-        <a class="btn-black" href="${escapeHtml(item.src)}" target="_blank" rel="noopener noreferrer">Open Live App ${icon('arrow-up-right')}</a>
+        <a class="btn-black" href="${escapeHtml(item.src)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.buttonLabel || 'Open Live App')} ${icon('arrow-up-right')}</a>
       </div>
     </div>`);
   });
