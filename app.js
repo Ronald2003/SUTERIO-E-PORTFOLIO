@@ -28,7 +28,7 @@ const icon = (name, className = '') =>
 
 const destinations = [
   { page: 'subject', name: 'About the Course', caption: 'Technology for Teaching and Learning 1 (PCK2)', featured: false },
-  { page: 'activities', name: 'Activities', caption: 'All 12 coursework entries in order', featured: false },
+  { page: 'activities', name: 'Activities', caption: `All ${activities.length} coursework entries in order`, featured: false },
   { page: 'reflection', name: 'Reflection', caption: 'Course takeaways and personal reflections', featured: true },
   { page: 'about', name: 'About the Author', caption: 'Student profile and background', featured: false },
 ];
@@ -255,6 +255,7 @@ function renderActivityMedia(entry) {
 
   const images = items.filter(item => item.type === 'image');
   const videos = items.filter(item => item.type === 'video');
+  const driveVideos = items.filter(item => item.type === 'drive-video');
   const pdfs = items.filter(item => item.type === 'pdf');
   const pptxs = items.filter(item => item.type === 'pptx');
   const links = items.filter(item => item.type === 'link');
@@ -310,6 +311,19 @@ function renderActivityMedia(entry) {
       </video>
       <figcaption>${escapeHtml(vid.label || 'Activity Video')}</figcaption>
     </figure>`);
+  });
+
+  driveVideos.forEach(vid => {
+    parts.push(`<div class="media-card video-card">
+      <div class="media-card-head">
+        <span class="media-type-tag">Video Advocacy</span>
+        <strong>${escapeHtml(vid.label || 'Activity Video')}</strong>
+      </div>
+      <iframe class="drive-video-frame" src="${escapeHtml(vid.embedSrc)}" title="${escapeHtml(vid.label || entry.title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <div class="media-actions">
+        <a class="btn-outline" href="${escapeHtml(vid.src)}" target="_blank" rel="noopener noreferrer">Open in Google Drive ${icon('arrow-up-right')}</a>
+      </div>
+    </div>`);
   });
 
   pdfs.forEach(pdf => {
@@ -392,7 +406,11 @@ function activityPage(entry) {
           ${entry.subtitle ? `<p class="activity-subtitle">${escapeHtml(entry.subtitle)}</p>` : ''}
           ${entry.date ? `<p class="entry-meta">${escapeHtml(entry.date)}</p>` : ''}
           <section class="activity-panel about-panel"${hasReflection ? ' aria-labelledby="about-tab-label"' : ''}>
-            <p>${escapeHtml(entry.description)}</p>
+            ${String(entry.description || '')
+              .split(/\n\n+/)
+              .filter(Boolean)
+              .map(p => `<p>${escapeHtml(p)}</p>`)
+              .join('')}
           </section>
           ${
             hasReflection

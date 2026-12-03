@@ -52,7 +52,7 @@ export function createPortfolioServer() {
       const csp =
         ext === '.pdf'
           ? "default-src 'self'; object-src 'self'; frame-ancestors 'self'"
-          : "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
+          : "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; frame-src 'self' https://drive.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
       response.writeHead(200, {
         'Content-Type': types[ext] || 'text/plain; charset=utf-8',
         'Content-Length': info.size,

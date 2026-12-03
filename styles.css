@@ -1382,6 +1382,15 @@ main:focus {
   display: block;
 }
 
+.drive-video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--black);
+  display: block;
+}
+
 .media-card-head {
   display: flex;
   align-items: center;
