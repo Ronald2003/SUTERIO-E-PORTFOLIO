@@ -1139,8 +1139,8 @@ main:focus {
 
 .activity-detail {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: 38px;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
   align-items: start;
 }
 
@@ -1384,7 +1384,7 @@ main:focus {
 
 .drive-video-frame {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 340px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--black);
@@ -1393,6 +1393,7 @@ main:focus {
 
 .media-card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin-bottom: 12px;
@@ -1408,6 +1409,8 @@ main:focus {
   font-weight: 900;
   letter-spacing: 0.8px;
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .pdf-viewer {
@@ -2018,6 +2021,9 @@ dialog::backdrop {
   }
   .pdf-viewer {
     height: 360px;
+  }
+  .drive-video-frame {
+    height: 260px;
   }
   .carousel-nav {
     width: 36px;
