@@ -1,0 +1,23 @@
+:root {
+  --canvas: #89bdf8;
+  --canvas-gradient: linear-gradient(155deg, #9ec5fe 0%, #78b3f8 48%, #5b9cf6 100%);
+  --white: #ffffff;
+  --sheet-bg: linear-gradient(160deg, #e0efff 0%, #cce2ff 100%);
+  --header-bg: linear-gradient(90deg, #cfe4ff 0%, #bddbff 100%);
+  --surface-tint: #cfe4ff;
+  --black: #081b3d;
+  --navy: #102f66;
+  --cobalt: #1d4ed8;
+  --royal: #2563eb;
+  --ink: #0f2952;
+  --muted: #214575;
+  --line: #8bb8f5;
+  --sky-light: #93c5fd;
+  --sky-mid: #60a5fa;
+  --sky-deep: #2563eb;
+  --sky-soft: #bddbff;
+  --sky-gradient: linear-gradient(135deg, #93c5fd 0%, #60a5fa 52%, #3b82f6 100%);
+  --sky-gradient-vertical: linear-gradient(180deg, #93c5fd 0%, #3b82f6 100%);
+  --royal-gradient: linear-gradient(135deg, #1d4ed8 0%, #102f66 100%);
+  --body-font: Nunito, system-ui, -apple-system, sans-serif;
+}
